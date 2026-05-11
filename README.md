@@ -1,93 +1,49 @@
-# Phase 2 Code Challenge: Plantsy
+# Plantsy
 
-## Demo
+Plantsy is a React application for managing a plant store's inventory. Users can view all available plants, add new plants to the inventory, mark plants as sold out, and search for plants by name.
 
-Use this gif as an example of how the app should work.
+## Features
 
-![Demo GIF](./demo.gif)
+- **View All Plants**: Automatically loads and displays all plants from the backend on startup.
+- **Add New Plants**: A form to add a new plant with its name, image URL, and price. New plants are persisted to the backend.
+- **Mark as Sold Out**: Toggle the stock status of each plant.
+- **Search**: Filter the displayed plants in real-time as you type in the search bar.
 
-## Instructions
+## Project Structure
 
-Welcome to Plantsy! You've been tasked with building out some features for the
-admin side of a plant store. The designers have put together the components and
-CSS. Now it's up to you to bring the features to life by adding stateful logic
-as well as persisting data to the backend via our API.
-
-Your job will be to make our app work according to the user stories you will
-find the [Deliverables](#Deliverables) section.
+- `PlantPage`: The main container component that manages the state for plants and search.
+- `NewPlantForm`: Handles the creation of new plants.
+- `PlantList`: Renders a collection of `PlantCard` components.
+- `PlantCard`: Displays individual plant information and manages its own stock status.
+- `Search`: A controlled component for filtering the plant list.
 
 ## Setup
 
-1. Run `npm install` in your terminal.
-2. Run `npm run server`. This will run your backend on port `6001`.
-3. In a new terminal, run `npm run dev`.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-Make sure to open [http://localhost:6001/plants](http://localhost:6001/plants)
-in the browser to verify that your backend is working before you proceed!
+2. Start the backend server (on port 6001):
+   ```bash
+   npm run server
+   ```
 
-## Endpoints
+3. Start the React development server:
+   ```bash
+   npm run dev
+   ```
 
-The base URL for your backend is: `http://localhost:6001`
+4. Run tests:
+   ```bash
+   npm run test
+   ```
 
-## Deliverables
+## API Endpoints
 
-As a user:
+- `GET /plants`: Retrieve all plants.
+- `POST /plants`: Add a new plant.
 
-1. When the app starts, I can see all plants.
-2. I can add a new plant to the page by submitting the form.
-3. I can mark a plant as "sold out".
-4. I can search for plants by their name and see a filtered list of plants.
+## Demo
 
-### Endpoints for Core Deliverables
-
-#### GET /plants
-
-Example Response:
-
-```json
-[
-  {
-    "id": 1,
-    "name": "Aloe",
-    "image": "./images/aloe.jpg",
-    "price": 15.99
-  },
-  {
-    "id": 2,
-    "name": "ZZ Plant",
-    "image": "./images/zz-plant.jpg",
-    "price": 25.98
-  }
-]
-```
-
-#### POST `/plants`
-
-Required Headers:
-
-```js
-{
-  "Content-Type": "application/json"
-}
-```
-
-Request Object:
-
-```json
-{
-  "name": "string",
-  "image": "string",
-  "price": number
-}
-```
-
-Example Response:
-
-```json
-{
-  "id": 1,
-  "name": "Aloe",
-  "image": "./images/aloe.jpg",
-  "price": 15.99
-}
-```
+![Demo GIF](./demo.gif)
